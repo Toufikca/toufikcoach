@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة إدارة الفرق الرياضية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader"></div>
+        <p>جاري التحميل...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>⚽ منصة إدارة الفرق الرياضية</h1>
+            </div>
+            <nav class="nav">
+                <button id="lang-toggle" class="btn btn-secondary">English</button>
+                <button id="theme-toggle" class="btn btn-secondary">🌙</button>
+                <div id="auth-buttons" class="auth-buttons">
+                    <button id="login-btn" class="btn btn-primary">تسجيل الدخول</button>
+                    <button id="register-btn" class="btn btn-outline">إنشاء حساب</button>
+                </div>
+                <div id="user-menu" class="user-menu hidden">
+                    <span id="welcome-text">مرحباً</span>
+                    <button id="logout-btn" class="btn btn-secondary">تسجيل الخروج</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h2>منصة شاملة لإدارة الفرق الرياضية</h2>
+                    <p>دعم كامل للغة العربية والإنجليزية، نظام حسابات آمن، لوحة تحكم شاملة، إدارة اللاعبين، تحليل الفريق، الجدول التدريبي، بناء البرامج التدريبية، والتقارير الإحصائية.</p>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">👥</div>
+                            <h3>إدارة اللاعبين</h3>
+                            <p>تتبع وتقييم أداء اللاعبين في المحاور الأربعة</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>تحليل الفريق</h3>
+                            <p>إحصائيات شاملة ورسوم بيانية تفاعلية</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🗓️</div>
+                            <h3>جدولة التدريب</h3>
+                            <p>إدارة الجدول التدريبي وتتبع الحضور</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🏋️</div>
+                            <h3>برامج تدريبية</h3>
+                            <p>خطط تدريبية جاهزة ومخصصة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>تسجيل الدخول</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">البريد الإلكتروني:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">كلمة المرور:</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">دخول</button>
+                    <a href="#" id="forgot-password">نسيت كلمة المرور؟</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="register-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>إنشاء حساب جديد</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="reg-name">الاسم الكامل:</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">البريد الإلكتروني:</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">كلمة المرور:</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-certificate">الشهادة:</label>
+                        <select id="reg-certificate" required>
+                            <option value="">اختر الشهادة</option>
+                            <option value="CAF_PRO">CAF PRO</option>
+                            <option value="CAF_A">CAF A</option>
+                            <option value="CAF_B">CAF B</option>
+                            <option value="CAF_C">CAF C</option>
+                            <option value="CAF_D">CAF D</option>
+                            <option value="UEFA_PRO">UEFA PRO</option>
+                            <option value="UEFA_A">UEFA A</option>
+                            <option value="AFC_A">AFC A</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-category">الفئة العمرية:</label>
+                        <select id="reg-category" required>
+                            <option value="">اختر الفئة</option>
+                            <option value="under_13">أقل من 13 سنة</option>
+                            <option value="under_16">أقل من 16 سنة</option>
+                            <option value="under_18">أقل من 18 سنة</option>
+                            <option value="under_20">أقل من 20 سنة</option>
+                            <option value="first_team">الفريق الأول</option>
+                            <option value="women_team">الفريق النسوي</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">إنشاء حساب</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="container">
+                <div class="dashboard-nav">
+                    <button class="tab-btn active" data-tab="overview">نظرة عامة</button>
+                    <button class="tab-btn" data-tab="players">إدارة اللاعبين</button>
+                    <button class="tab-btn" data-tab="schedule">الجدول التدريبي</button>
+                    <button class="tab-btn" data-tab="analysis">تحليل الفريق</button>
+                    <button class="tab-btn" data-tab="programs">البرامج التدريبية</button>
+                    <button class="tab-btn" data-tab="reports">التقارير</button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div id="overview-tab" class="tab-content active">
+                    <h2>لوحة التحكم</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <h3>عدد اللاعبين</h3>
+                            <div class="stat-number" id="total-players">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📈</div>
+                            <h3>متوسط الحضور</h3>
+                            <div class="stat-number" id="avg-attendance">85%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏃</div>
+                            <h3>تدريبات هذا الأسبوع</h3>
+                            <div class="stat-number" id="weekly-training">4</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <h3>متوسط التقييم</h3>
+                            <div class="stat-number" id="avg-rating">0</div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>توزيع التقييمات</h3>
+                        <canvas id="overview-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Players Tab -->
+                <div id="players-tab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>إدارة اللاعبين</h2>
+                        <button id="add-player-btn" class="btn btn-primary">إضافة لاعب جديد</button>
+                    </div>
+                    <div class="players-grid" id="players-grid">
+                        <!-- Players will be dynamically loaded here -->
+                    </div>
+                </div>
+
+                <!-- Player Modal -->
+                <div id="player-modal" class="modal">
+                    <div class="modal-content large">
+                        <span class="close">&times;</span>
+                        <h2 id="player-modal-title">إضافة لاعب جديد</h2>
+                        <form id="player-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="player-name">اسم اللاعب:</label>
+                                    <input type="text" id="player-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="player-age">العمر:</label>
+                                    <input type="number" id="player-age" min="10" max="40" required>
+                                </div>
+                            </div>
+                            
+                            <h3>التقييمات التقنية</h3>
+                            <div class="ratings-grid">
+                                <div class="rating-group">
+                                    <label for="passing">التمرير:</label>
+                                    <input type="range" id="passing" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="shooting">التسديد:</label>
+                                    <input type="range" id="shooting" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="dribbling">المراوغة:</label>
+                                    <input type="range" id="dribbling" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="ball_control">التحكم بالكرة:</label>
+                                    <input type="range" id="ball_control" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                            </div>
+
+                            <h3>التقييمات البدنية</h3>
+                            <div class="ratings-grid">
+                                <div class="rating-group">
+                                    <label for="speed">السرعة:</label>
+                                    <input type="range" id="speed" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="strength">القوة:</label>
+                                    <input type="range" id="strength" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="endurance">التحمل:</label>
+                                    <input type="range" id="endurance" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="agility">الرشاقة:</label>
+                                    <input type="range" id="agility" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                            </div>
+
+                            <h3>التقييمات التكتيكية</h3>
+                            <div class="ratings-grid">
+                                <div class="rating-group">
+                                    <label for="positioning">التموضع:</label>
+                                    <input type="range" id="positioning" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="decision_making">اتخاذ القرار:</label>
+                                    <input type="range" id="decision_making" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="teamwork">اللعب الجماعي:</label>
+                                    <input type="range" id="teamwork" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="vision">الرؤية:</label>
+                                    <input type="range" id="vision" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                            </div>
+
+                            <h3>التقييمات الذهنية</h3>
+                            <div class="ratings-grid">
+                                <div class="rating-group">
+                                    <label for="concentration">التركيز:</label>
+                                    <input type="range" id="concentration" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="confidence">الثقة:</label>
+                                    <input type="range" id="confidence" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="composure">الهدوء:</label>
+                                    <input type="range" id="composure" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                                <div class="rating-group">
+                                    <label for="work_rate">الالتزام:</label>
+                                    <input type="range" id="work_rate" min="1" max="20" value="10">
+                                    <span class="rating-value">10</span>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">حفظ اللاعب</button>
+                                <button type="button" class="btn btn-secondary" onclick="closeModal('player-modal')">إلغاء</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Player Details Modal -->
+                <div id="player-details-modal" class="modal">
+                    <div class="modal-content large">
+                        <span class="close">&times;</span>
+                        <div id="player-details-content">
+                            <!-- Player details will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Tab -->
+                <div id="schedule-tab" class="tab-content">
+                    <div class="tab-header">
+                        <h2>الجدول التدريبي</h2>
+                        <button id="add-training-btn" class="btn btn-primary">إضافة تدريب</button>
+                    </div>
+                    <div class="training-list" id="training-list">
+                        <!-- Training sessions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Training Modal -->
+                <div id="training-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2>إضافة تدريب جديد</h2>
+                        <form id="training-form">
+                            <div class="form-group">
+                                <label for="training-date">التاريخ:</label>
+                                <input type="date" id="training-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="training-time">الوقت:</label>
+                                <input type="time" id="training-time" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="training-type">نوع التدريب:</label>
+                                <select id="training-type" required>
+                                    <option value="">اختر نوع التدريب</option>
+                                    <option value="technical">تقني</option>
+                                    <option value="physical">بدني</option>
+                                    <option value="tactical">تكتيكي</option>
+                                    <option value="mental">نفسي</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="training-duration">المدة (بالدقائق):</label>
+                                <input type="number" id="training-duration" min="30" max="180" value="90" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="training-notes">ملاحظات:</label>
+                                <textarea id="training-notes" rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width">حفظ التدريب</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Analysis Tab -->
+                <div id="analysis-tab" class="tab-content">
+                    <h2>تحليل الفريق</h2>
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h3>المتوسطات العامة</h3>
+                            <canvas id="team-averages-chart"></canvas>
+                        </div>
+                        <div class="analysis-card">
+                            <h3>أفضل اللاعبين</h3>
+                            <div id="top-players"></div>
+                        </div>
+                        <div class="analysis-card">
+                            <h3>نقاط القوة والضعف</h3>
+                            <div id="strengths-weaknesses"></div>
+                        </div>
+                        <div class="analysis-card">
+                            <h3>مقارنة اللاعبين</h3>
+                            <div class="comparison-controls">
+                                <select id="player1-select">
+                                    <option value="">اختر اللاعب الأول</option>
+                                </select>
+                                <select id="player2-select">
+                                    <option value="">اختر اللاعب الثاني</option>
+                                </select>
+                                <button id="compare-btn" class="btn btn-primary">مقارنة</button>
+                            </div>
+                            <canvas id="comparison-chart" style="display: none;"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programs Tab -->
+                <div id="programs-tab" class="tab-content">
+                    <h2>البرامج التدريبية</h2>
+                    <div class="programs-nav">
+                        <button class="program-tab-btn active" data-category="technical">تقني</button>
+                        <button class="program-tab-btn" data-category="physical">بدني</button>
+                        <button class="program-tab-btn" data-category="tactical">تكتيكي</button>
+                        <button class="program-tab-btn" data-category="mental">نفسي</button>
+                    </div>
+                    <div class="programs-grid" id="programs-grid">
+                        <!-- Training programs will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Program Details Modal -->
+                <div id="program-modal" class="modal">
+                    <div class="modal-content large">
+                        <span class="close">&times;</span>
+                        <div id="program-details">
+                            <!-- Program details will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports-tab" class="tab-content">
+                    <h2>التقارير والإحصائيات</h2>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h3>تقرير فردي للاعب</h3>
+                            <select id="individual-player-select">
+                                <option value="">اختر اللاعب</option>
+                            </select>
+                            <button id="generate-individual-report" class="btn btn-primary">إنشاء التقرير</button>
+                        </div>
+                        <div class="report-card">
+                            <h3>تقرير جماعي للفريق</h3>
+                            <button id="generate-team-report" class="btn btn-primary">إنشاء التقرير</button>
+                        </div>
+                        <div class="report-card">
+                            <h3>تقرير الحضور</h3>
+                            <div class="date-range">
+                                <input type="date" id="attendance-from" placeholder="من">
+                                <input type="date" id="attendance-to" placeholder="إلى">
+                            </div>
+                            <button id="generate-attendance-report" class="btn btn-primary">إنشاء التقرير</button>
+                        </div>
+                        <div class="report-card">
+                            <h3>تقرير تحليلي</h3>
+                            <p>تحليل شامل لنقاط القوة والضعف مع التوصيات</p>
+                            <button id="generate-analysis-report" class="btn btn-primary">إنشاء التقرير</button>
+                        </div>
+                    </div>
+                    <div id="report-output" class="report-output">
+                        <!-- Generated reports will appear here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 منصة إدارة الفرق الرياضية. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
